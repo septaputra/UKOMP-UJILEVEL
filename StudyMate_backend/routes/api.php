@@ -2,6 +2,45 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BannerApiController;
+use App\Http\Controllers\BimbelApiController;
+use App\Http\Controllers\BimbelRegionApiController;
+use App\Http\Controllers\MobileAuthApiController;
+use App\Http\Controllers\PublicContentApiController;
+
+Route::prefix('auth')->group(function () {
+    Route::get('/captcha/config', [MobileAuthApiController::class, 'captchaConfig']);
+    Route::post('/register/request-otp', [MobileAuthApiController::class, 'requestRegistrationOtp'])
+        ->middleware('mobile.throttle:10,60');
+    Route::post('/register/verify-otp', [MobileAuthApiController::class, 'verifyRegistrationOtp'])
+        ->middleware('mobile.throttle:10,60');
+    Route::post('/login', [MobileAuthApiController::class, 'login'])
+        ->middleware('mobile.throttle:5,60');
+    Route::post('/google', [MobileAuthApiController::class, 'googleLogin'])
+        ->middleware('mobile.throttle:5,60');
+    Route::post('/facebook', [MobileAuthApiController::class, 'facebookLogin'])
+        ->middleware('mobile.throttle:5,60');
+    Route::post('/password/request-otp', [MobileAuthApiController::class, 'requestPasswordResetOtp'])
+        ->middleware('mobile.throttle:5,60');
+    Route::post('/password/verify-otp', [MobileAuthApiController::class, 'verifyPasswordResetOtp'])
+        ->middleware('mobile.throttle:10,60');
+    Route::post('/password/reset', [MobileAuthApiController::class, 'resetPassword'])
+        ->middleware('mobile.throttle:10,60');
+
+    Route::middleware(['mobile.auth', 'mobile.throttle:60,60'])->group(function () {
+        Route::get('/me', [MobileAuthApiController::class, 'me']);
+        Route::post('/logout', [MobileAuthApiController::class, 'logout']);
+    });
+});
+
+Route::get('/banners', [BannerApiController::class, 'index']);
+Route::post('/banner-clicks', [BannerApiController::class, 'recordClick']);
+Route::get('/news', [PublicContentApiController::class, 'news']);
+Route::get('/videos', [PublicContentApiController::class, 'videos']);
+Route::get('/bimbels', [BimbelApiController::class, 'index']);
+Route::get('/bimbel-regions/provinces', [BimbelRegionApiController::class, 'provinces']);
+Route::get('/bimbel-regions/provinces/{provinceCode}/regencies', [BimbelRegionApiController::class, 'regencies'])
+    ->where('provinceCode', '[0-9]{2}');
 
 /*
 |--------------------------------------------------------------------------
@@ -9,9 +48,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 |
 | Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. This file uses only closures
-| and `response()->json()` so no database or Eloquent models are required.
+| routes are loaded by the RouteServiceProvider within the "api" middleware
+| group. Public content routes use their controllers and database models.
 |
 */
 

@@ -6,11 +6,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -18,9 +19,19 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'full_name',
         'email',
         'password',
+        'email_verified_at',
+        'role',
+        'status',
+        'google_id',
+        'facebook_id',
+        'profile_photo_path',
+        'phone',
+        'date_of_birth',
+        'education_level',
+        'gender',
     ];
 
     /**
@@ -31,6 +42,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'google_id',
+        'facebook_id',
     ];
 
     /**
@@ -43,6 +56,14 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'date_of_birth' => 'date',
+            'deletion_scheduled_at' => 'datetime',
+            'deletion_reminder_sent_at' => 'datetime',
         ];
+    }
+
+    public function getNameAttribute(): string
+    {
+        return (string) ($this->attributes['full_name'] ?? '');
     }
 }

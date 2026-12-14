@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">StudyMate News</title>
+  <rect width="640" height="360" fill="#fff7ed"/>
+  <rect x="48" y="48" width="544" height="264" rx="28" fill="#f97316"/>
+  <path d="M170 125h300v28H170zm0 54h230v28H170zm0 54h180v28H170z" fill="#fff"/>
+  <circle cx="480" cy="205" r="44" fill="#fed7aa"/>
+  <path d="M461 205l14 14 27-32" fill="none" stroke="#f97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -7,11 +7,18 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,7 +33,9 @@ fun StudyMateTextField(
     modifier: Modifier = Modifier,
     isPassword: Boolean = false,
     isError: Boolean = false,
-    errorMessage: String? = null
+    errorMessage: String? = null,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    singleLine: Boolean = false
 ) {
     var passwordVisible by remember { mutableStateOf(false) }
 
@@ -34,6 +43,8 @@ fun StudyMateTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(label) },
+        singleLine = singleLine,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
@@ -42,10 +53,12 @@ fun StudyMateTextField(
         supportingText = errorMessage?.let { { Text(it) } },
         trailingIcon = {
             if (isPassword) {
-                TextButton(onClick = { passwordVisible = !passwordVisible }) {
-                    androidx.compose.material3.Text(
-                        text = if (passwordVisible) "Sembunyikan" else "Tampilkan",
-                        style = MaterialTheme.typography.labelSmall
+                val icon = if (passwordVisible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility
+                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = if (passwordVisible) "Sembunyikan password" else "Tampilkan password",
+                        tint = Color(0xFFFF6A3D)
                     )
                 }
             }

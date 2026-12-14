@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,18 +7,39 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+
+            // Identitas akun
+            $table->string('full_name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('password')->nullable();
+
+            // Login sosial
+            $table->string('google_id')->nullable()->unique();
+            $table->string('facebook_id')->nullable()->unique();
+
+            // Hak akses dan status akun
+            $table->enum('role', ['admin', 'user'])->default('user');
+            $table->enum('status', ['active', 'inactive'])->default('active');
+
+            // Profil pengguna
+            $table->string('profile_photo_path')->nullable();
+            $table->string('phone', 30)->nullable();
+            $table->date('date_of_birth')->nullable();
+            $table->string('education_level', 100)->nullable();
+
+            // Autentikasi Laravel
             $table->rememberToken();
+
+            // Penghapusan akun
+            $table->softDeletes();
+            $table->timestamp('deletion_scheduled_at')->nullable();
+            $table->timestamp('deletion_reminder_sent_at')->nullable();
+
             $table->timestamps();
         });
 
@@ -37,13 +59,10 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };

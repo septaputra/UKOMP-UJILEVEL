@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">StudyMate Video</title>
+  <rect width="640" height="360" fill="#eff6ff"/>
+  <rect x="48" y="48" width="544" height="264" rx="28" fill="#2563eb"/>
+  <path d="M270 125l125 55-125 55z" fill="#fff"/>
+</svg>

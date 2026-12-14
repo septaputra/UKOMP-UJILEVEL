@@ -8,5 +8,19 @@ data class Schedule(
     val startTime: String,
     val endTime: String,
     val note: String = "",
-    val teacher: String = ""
+    val teacher: String = "",
+    val isCompleted: Boolean = false,
+    val createdAtMillis: Long = System.currentTimeMillis()
+)
+
+internal fun List<Schedule>.withoutIds(ids: Set<Int>): List<Schedule> =
+    filterNot { it.id in ids }
+
+val scheduleCategories = listOf(
+    "Belajar",
+    "Sekolah",
+    "Tugas Sekolah",
+    "Olahraga",
+    "Les",
+    "Rumah"
 )

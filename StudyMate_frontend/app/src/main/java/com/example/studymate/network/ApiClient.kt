@@ -1,16 +1,31 @@
 package com.example.studymate.network
 
+import com.example.studymate.BuildConfig
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 // Singleton object providing a configured Retrofit instance and ApiService
 object ApiClient {
-    // BASE_URL must use Android emulator special host to reach host machine
-    // Note: do NOT use localhost or 127.0.0.1 here. Use 10.0.2.2
-    private const val BASE_URL = "http://10.0.2.2:8000/api/"
-
     private val retrofit: Retrofit = Retrofit.Builder()
-        .baseUrl(BASE_URL)
+        .baseUrl(BuildConfig.API_BASE_URL)
+        .client(
+            OkHttpClient.Builder()
+                .addInterceptor { chain ->
+                    val token = AuthTokenStore.token()
+                    val request = chain.request().newBuilder().apply {
+                        if (!token.isNullOrBlank() && chain.request().header("Authorization") == null) {
+                            header("Authorization", "Bearer $token")
+                        }
+                    }.build()
+                    val response = chain.proceed(request)
+                    if (response.code == 401 && !token.isNullOrBlank()) {
+                        AuthTokenStore.invalidateIfMatches(token)
+                    }
+                    response
+                }
+                .build()
+        )
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 

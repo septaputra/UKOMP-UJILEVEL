@@ -8,4 +8,5 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="studymate_icon_background">#FFFFFFFF</color>
+    <color name="studymate_splash_background">#FFFFFF</color>
 </resources>

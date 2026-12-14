@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title>Logo default tempat bimbel</title>
+  <rect width="120" height="120" rx="24" fill="#fff3cd"/>
+  <path d="M60 25 18 43l42 18 42-18-42-18Z" fill="#f0ad00"/>
+  <path d="M37 53v19c0 11 10 18 23 18s23-7 23-18V53L60 63 37 53Z" fill="#ffc107"/>
+  <path d="M94 45v25" stroke="#8a6500" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="94" cy="74" r="5" fill="#8a6500"/>
+  <path d="M53 88h14" stroke="#8a6500" stroke-width="4" stroke-linecap="round"/>
+</svg>

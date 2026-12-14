@@ -7,6 +7,8 @@ import androidx.navigation.compose.composable
 import com.example.studymate.ui.screens.auth.LoginScreen
 import com.example.studymate.ui.screens.auth.RegisterScreen
 import com.example.studymate.ui.screens.main.*
+import com.example.studymate.viewmodel.AuthViewModel
+import com.example.studymate.viewmodel.AppPreferencesViewModel
 
 sealed class Screen(val route: String) {
     object Login : Screen("login")
@@ -25,7 +27,9 @@ sealed class Screen(val route: String) {
 @Composable
 fun StudyMateNavGraph(
     navController: NavHostController,
-    startDestination: String = Screen.Login.route
+    startDestination: String = Screen.Login.route,
+    authViewModel: AuthViewModel,
+    preferencesViewModel: AppPreferencesViewModel
 ) {
     NavHost(
         navController = navController,
@@ -40,6 +44,7 @@ fun StudyMateNavGraph(
                 onNavigateToForgot = {
                     navController.navigate(Screen.ForgotPassword.route)
                 },
+                authViewModel = authViewModel,
                 // After successful login navigate explicitly to the Main (app shell)
                 onLoginSuccess = {
                     navController.navigate(Screen.Main.route) {
@@ -54,9 +59,15 @@ fun StudyMateNavGraph(
                 onNavigateToLogin = {
                     navController.navigate(Screen.Login.route)
                 },
+                authViewModel = authViewModel,
                 // After successful register navigate back to Login (do not auto-login)
                 onRegisterSuccess = {
                     navController.navigate(Screen.Login.route) {
+                        popUpTo(Screen.Register.route) { inclusive = true }
+                    }
+                },
+                onSocialRegisterSuccess = {
+                    navController.navigate(Screen.Main.route) {
                         popUpTo(Screen.Register.route) { inclusive = true }
                     }
                 }
@@ -64,13 +75,16 @@ fun StudyMateNavGraph(
         }
 
         composable(Screen.ForgotPassword.route) {
-            com.example.studymate.ui.screens.auth.ForgotPasswordScreen(navController = navController)
+            com.example.studymate.ui.screens.auth.ForgotPasswordScreen(
+                navController = navController,
+                authViewModel = authViewModel
+            )
         }
 
         // Main app shell route. This composable renders the `MainScreen`
         // which contains the Scaffold and the NavHost for the bottom tabs.
         composable(Screen.Main.route) {
-            MainScreen(navController)
+            MainScreen(navController, authViewModel, preferencesViewModel)
         }
     }
 }
